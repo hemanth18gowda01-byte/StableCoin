@@ -4,5 +4,11 @@
       "name": "v1.18.0",
       "rev": "429be6ed31a005436cf769b5919680a53d3cefac"
     }
+  },
+  "lib/openzepplin-contracts": {
+    "tag": {
+      "name": "v4.5.0",
+      "rev": "a5445b0afb8b350417b6e6ab3160554967bc151f"
+    }
   }
 }
