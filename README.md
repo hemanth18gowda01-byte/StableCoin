@@ -171,3 +171,45 @@ prices---to blockchain applications.
 Incorrect, delayed, manipulated, or unavailable oracle data can create
 serious risks for DeFi protocols.
 
+## 5. Common DeFi Applications
+
+### 5.1 Decentralized Exchanges (DEXs)
+
+DEXs allow users to exchange tokens through smart contracts. Many use
+**automated market makers (AMMs)**, which use liquidity pools rather
+than a conventional order book.
+
+### 5.2 Lending and Borrowing
+
+DeFi lending protocols let users supply assets to a pool and may allow
+other users to borrow from it. Borrowers commonly provide collateral.
+
+If collateral value falls below a required threshold, the protocol may
+liquidate some or all of it to protect the lending pool.
+
+### 5.3 Liquidity Provision
+
+Users can deposit token pairs into liquidity pools to facilitate swaps.
+They may receive a portion of trading fees or other incentives.
+
+Liquidity providers face risks, including impermanent loss,
+smart-contract vulnerabilities, and changes in token prices.
+
+### 5.4 Yield Farming
+
+Yield farming means moving or supplying crypto assets to DeFi protocols
+to seek rewards. Advertised yields can change quickly and may include
+incentives that are not sustainable.
+
+A high displayed annual percentage yield (APY) is not a guarantee of
+profit.
+
+### 5.5 Decentralized Autonomous Organizations (DAOs)
+
+A DAO is an organization that uses blockchain-based tools and governance
+processes to coordinate decisions. Governance may involve token-based
+voting, delegated voting, or other mechanisms.
+
+Token voting does not necessarily mean that every participant has equal
+influence.
+
