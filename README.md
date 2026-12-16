@@ -72,3 +72,102 @@ service is safe, regulated, or suitable for every user.
 DeFi does not eliminate every intermediary. Users may still rely on
 wallet software, stablecoin issuers, websites, infrastructure providers,
 and centralized exchanges.
+
+## 3. How DeFi Works
+
+A typical DeFi interaction involves several parts:
+
+1.  **Blockchain network:** A distributed network maintains a shared
+    transaction history. Ethereum is one well-known example.
+2.  **Wallet:** A software or hardware wallet lets a user manage
+    cryptographic keys and authorize transactions.
+3.  **Smart contract:** The contract contains the rules for an
+    application, such as how a token swap or loan is processed.
+4.  **User transaction:** The wallet signs a transaction requesting an
+    action.
+5.  **Network execution:** Blockchain validators or other network
+    participants process the transaction according to the network's
+    rules.
+6.  **On-chain result:** The resulting state change is recorded on the
+    blockchain.
+
+### A simple example
+
+Suppose a user wants to exchange Token A for Token B using a
+decentralized exchange (DEX).
+
+-   The user connects a wallet to the DEX interface.
+-   The interface prepares a transaction that interacts with the
+    exchange's smart contracts.
+-   The user reviews and signs the transaction.
+-   The blockchain processes it.
+-   If the transaction succeeds, the wallet receives Token B, minus
+    applicable fees and price impact.
+
+The website is an interface; the smart contract and blockchain handle
+the on-chain operation. The user should still verify the network,
+contract, token, amount, and transaction details.
+
+## 4. Core Building Blocks
+
+### 4.1 Blockchain
+
+A blockchain is a shared digital ledger maintained by a distributed
+network. It records transactions in a way that makes historical changes
+difficult, and often impractical, to carry out without detection or
+network consensus.
+
+### 4.2 Smart Contracts
+
+Smart contracts are programs deployed to a blockchain. They can hold and
+transfer digital assets and enforce programmed rules.
+
+They are not automatically correct or secure. Coding mistakes, design
+flaws, compromised administrative keys, and unexpected interactions can
+cause losses.
+
+### 4.3 Crypto Wallets
+
+A wallet manages the keys used to access blockchain accounts and
+authorize transactions.
+
+-   **Private key / seed phrase:** Secret information that can grant
+    control over assets. Anyone who obtains it may be able to take those
+    assets.
+-   **Public address:** An identifier that can be shared to receive
+    assets.
+-   **Custodial wallet:** A service provider controls the keys on the
+    user's behalf.
+-   **Self-custody wallet:** The user controls the keys and is
+    responsible for protecting them.
+
+Never share a seed phrase or private key with another person or website.
+
+### 4.4 Tokens
+
+Tokens are digital assets represented on a blockchain. They may
+represent utility, governance rights, claims on assets, or other
+functions defined by their design.
+
+A token's name or ticker is not proof of authenticity. Different tokens
+can use similar names, so contract addresses matter.
+
+### 4.5 Stablecoins
+
+Stablecoins are tokens designed to track the value of another asset,
+often a currency such as the US dollar. They may be backed by reserves,
+crypto collateral, or algorithmic mechanisms.
+
+Stablecoins can lose their intended peg. Their safety depends on factors
+such as reserve quality, redemption arrangements, collateral,
+governance, and market conditions.
+
+### 4.6 Oracles
+
+Smart contracts cannot automatically access arbitrary real-world
+information. **Oracles** provide external data---such as asset
+prices---to blockchain applications.
+
+Incorrect, delayed, manipulated, or unavailable oracle data can create
+serious risks for DeFi protocols.
+
