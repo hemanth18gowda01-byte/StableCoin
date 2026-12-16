@@ -48,3 +48,4 @@ import {DecentralizedStableCoin} from "./DecentralizedStableCoin.sol";
 import {Ownable} from "@openzepplin/contracts/access/Ownable.sol";
 
 contract DSCEngine is Ownable {}
+
