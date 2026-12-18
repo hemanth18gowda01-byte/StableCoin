@@ -213,3 +213,35 @@ voting, delegated voting, or other mechanisms.
 Token voting does not necessarily mean that every participant has equal
 influence.
 
+## 6. Example: A Decentralized Token Swap
+
+Consider a user exchanging Token A for Token B through an AMM-based DEX.
+
+1.  The user selects the token pair and enters the amount.
+2.  The DEX interface estimates the output using the pool's current
+    state.
+3.  The interface displays an estimated price, network fee, and possible
+    price impact.
+4.  The user checks the token contract addresses and transaction
+    details.
+5.  The wallet asks the user to approve or sign the required
+    transaction.
+6.  The smart contract executes the swap if its conditions are met.
+7.  The blockchain records the transaction and the wallet balance
+    updates.
+
+Important concepts:
+
+-   **Liquidity pool:** Tokens deposited in a smart contract to support
+    trading.
+-   **Slippage:** The difference between the expected and executed
+    price.
+-   **Gas fee:** The network fee paid to process a transaction.
+-   **Price impact:** The effect of a trade on the pool's price.
+-   **Token approval:** Permission for a smart contract to transfer a
+    specified token amount.
+
+A transaction can fail and still consume a network fee. Always review
+approvals and avoid granting unlimited permissions when they are
+unnecessary.
+
