@@ -245,3 +245,20 @@ A transaction can fail and still consume a network fee. Always review
 approvals and avoid granting unlimited permissions when they are
 unnecessary.
 
+## 7. Benefits of DeFi
+
+-   **Open access:** Many applications are available to anyone who can
+    use the supported network, subject to applicable restrictions.
+-   **Transparency:** Public blockchains allow users to inspect many
+    transactions and contract interactions.
+-   **Programmability:** Smart contracts can combine financial
+    operations into automated workflows.
+-   **Composability:** Applications can interact with other protocols,
+    sometimes described as "money legos."
+-   **Continuous operation:** Many protocols operate without
+    conventional banking hours.
+-   **Self-custody:** Users can retain direct control of their assets
+    when using self-custody wallets.
+
+These are potential benefits, not guarantees. Actual access,
+transparency, decentralization, and reliability vary by protocol.
