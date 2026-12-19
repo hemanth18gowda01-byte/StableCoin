@@ -262,3 +262,53 @@ unnecessary.
 
 These are potential benefits, not guarantees. Actual access,
 transparency, decentralization, and reliability vary by protocol.
+
+## 8. Risks and Limitations
+
+DeFi involves substantial technical, financial, and operational risks.
+
+### 8.1 Smart-Contract Vulnerabilities
+
+A bug or exploit in a contract can allow attackers to drain funds or
+disrupt a protocol. Audits can reduce some risks but cannot guarantee
+security.
+
+### 8.2 Private-Key Loss or Theft
+
+If a user loses their seed phrase or an attacker obtains it, the user
+may permanently lose control of their assets. Blockchain transactions
+are generally difficult or impossible to reverse.
+
+### 8.3 Scams and Phishing
+
+Fake websites, malicious tokens, impersonation, and fraudulent
+investment offers are common threats. A familiar logo or
+professional-looking website does not prove legitimacy.
+
+### 8.4 Market Volatility
+
+Crypto asset prices can change sharply. Collateral values, liquidity,
+and the value of rewards may fall quickly.
+
+### 8.5 Liquidation Risk
+
+Borrowers may lose collateral if its value falls or if protocol
+parameters change. Liquidations may happen rapidly during volatile
+markets.
+
+### 8.6 Liquidity and Slippage
+
+A pool with limited liquidity may produce poor execution prices. Users
+may receive fewer tokens than expected.
+
+### 8.7 Governance and Centralization
+
+A protocol may have administrators, upgrade keys, concentrated voting
+power, or dependencies on centralized infrastructure. These can create
+control and failure risks.
+
+### 8.8 Regulatory and Tax Uncertainty
+
+Rules differ across jurisdictions and may change. Users should
+understand the laws and tax obligations that apply where they live.
+
