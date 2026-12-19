@@ -312,3 +312,20 @@ control and failure risks.
 Rules differ across jurisdictions and may change. Users should
 understand the laws and tax obligations that apply where they live.
 
+## 9. Security Best Practices
+
+-   Use official project documentation to find application links; beware
+    of sponsored search results and impersonation.
+-   Verify the blockchain network and token contract address before
+    interacting.
+-   Keep seed phrases and private keys offline and secret.
+-   Never enter a seed phrase into a website to "verify" or
+    "synchronize" a wallet.
+-   Use a separate wallet with limited funds for experimentation.
+-   Review transaction details and token approvals before signing.
+-   Revoke unnecessary token approvals using a trustworthy tool.
+-   Be cautious of unsolicited messages, airdrops, and guaranteed-return
+    claims.
+-   Research audits, known incidents, protocol documentation, and
+    upgrade permissions.
+-   Remember that an audit is not a guarantee that a protocol is safe.
