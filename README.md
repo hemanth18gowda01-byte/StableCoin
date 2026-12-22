@@ -329,3 +329,25 @@ understand the laws and tax obligations that apply where they live.
 -   Research audits, known incidents, protocol documentation, and
     upgrade permissions.
 -   Remember that an audit is not a guarantee that a protocol is safe.
+
+## 10. Getting Started with DeFi
+
+A cautious learning path:
+
+1.  Learn the basics of blockchain, public-key cryptography, wallets,
+    and transaction signing.
+2.  Understand gas fees, tokens, stablecoins, and smart contracts.
+3.  Explore a blockchain test network and use test tokens that have no
+    real-world value.
+4.  Read the documentation of a simple open-source token or DEX
+    contract.
+5.  Learn how to inspect transactions and contract addresses with a
+    block explorer.
+6.  Study common vulnerabilities such as re-entrancy, access-control
+    mistakes, oracle manipulation, and arithmetic or accounting errors.
+7.  Only consider real-asset interactions after understanding the risks,
+    fees, and legal requirements.
+
+**Learning note:** Test networks are useful for practice, but their
+tokens are not real money and test-network behavior may differ from
+production systems.
