@@ -452,3 +452,72 @@ Use primary documentation and educational resources when studying DeFi:
 financial, investment, legal, or tax advice. DeFi activities can result
 in the loss of some or all funds. Do your own research and comply with
 applicable laws.
+
+
+<h1>ChainLink</h1>
+
+# Chainlink Automation with Foundry
+
+> **Documentation status --- December 2026**
+>
+> This guide teaches the traditional Chainlink Automation (formerly
+> Keepers) contract workflow using Foundry. Chainlink's documentation
+> states that Automation v1.x was deprecated on June 30, 2026, and
+> Automation v2.1 was deprecated on July 31, 2026 (testnet: June 24,
+> 2026). Use this material for learning, maintaining legacy projects,
+> and understanding the `checkUpkeep` / `performUpkeep` pattern. For new
+> production automation, evaluate the **Chainlink Runtime Environment
+> (CRE)** and its migration guide before building.
+>
+> Official migration notice:
+> <https://docs.chain.link/cre/reference/cla-migration>
+
+------------------------------------------------------------------------
+
+## 1. What is Chainlink Automation?
+
+Chainlink Automation is an off-chain monitoring and on-chain execution
+service for smart contracts. It allows a smart contract function to be
+called when a specified condition is met or when a configured schedule
+is reached.
+
+A smart contract cannot independently wake itself up or submit its own
+transaction. It needs an externally initiated transaction. Automation
+provides a decentralized network that monitors registered contracts and
+submits transactions when the upkeep conditions are satisfied.
+
+### Example use cases
+
+-   Execute a DeFi position-management function when a condition is met.
+-   Close an auction after its deadline.
+-   Trigger a recurring maintenance function.
+-   Distribute rewards when a defined condition is reached.
+-   Execute a liquidation or safety action when a threshold is crossed.
+
+### Important terminology
+
+  -----------------------------------------------------------------------
+  Term                                Meaning
+  ----------------------------------- -----------------------------------
+  Upkeep                              A registered automation task.
+
+  Upkeep contract                     The smart contract whose logic is
+                                      checked and/or executed.
+
+  `checkUpkeep()`                     Function simulated by the
+                                      Automation network to determine
+                                      whether work is needed.
+
+  `performUpkeep()`                   Function called on-chain to execute
+                                      the required work.
+
+  `checkData`                         Data configured when registering an
+                                      upkeep and supplied to
+                                      `checkUpkeep`.
+
+  `performData`                       Data returned by `checkUpkeep` and
+                                      passed to `performUpkeep`.
+
+  LINK                                Token historically used to fund
+                                      Automation upkeeps.
+  -----------------------------------------------------------------------
