@@ -570,3 +570,82 @@ Contract state updated
 **Important:** `checkUpkeep` is a simulation/checking step. It does not
 itself execute the state-changing action. The state change happens in
 the on-chain `performUpkeep` transaction.
+
+
+Create `src/CounterAutomation.sol`:
+
+``` solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {
+    AutomationCompatibleInterface
+} from "@chainlink/contracts/src/v0.8/automation/AutomationCompatible.sol";
+
+contract CounterAutomation is AutomationCompatibleInterface {
+    uint256 public counter;
+    uint256 public immutable interval;
+    uint256 public lastTimeStamp;
+
+    address public owner;
+
+    error NotOwner();
+    error UpkeepNotNeeded();
+
+    event CounterIncremented(uint256 newCounter, uint256 timestamp);
+
+    constructor(uint256 updateInterval) {
+        require(updateInterval > 0, "Interval must be greater than zero");
+
+        interval = updateInterval;
+        lastTimeStamp = block.timestamp;
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner() {
+        if (msg.sender != owner) revert NotOwner();
+        _;
+    }
+
+    // Simulated by the Automation network.
+    function checkUpkeep(
+        bytes calldata
+    )
+        external
+        view
+        override
+        returns (bool upkeepNeeded, bytes memory performData)
+    {
+        upkeepNeeded =
+            (block.timestamp - lastTimeStamp) >= interval;
+
+        performData = "";
+    }
+
+    // Called on-chain when an upkeep is performed.
+    function performUpkeep(
+        bytes calldata
+    ) external override {
+        bool upkeepNeeded =
+            (block.timestamp - lastTimeStamp) >= interval;
+
+        if (!upkeepNeeded) {
+            revert UpkeepNotNeeded();
+        }
+
+        lastTimeStamp = block.timestamp;
+        counter++;
+
+        emit CounterIncremented(counter, block.timestamp);
+    }
+
+    // Optional manual configuration function.
+    function setInterval(uint256 newInterval) external onlyOwner {
+        require(newInterval > 0, "Invalid interval");
+        // This example uses an immutable interval, so it cannot be changed.
+        // Use a non-immutable state variable if runtime updates are required.
+        newInterval;
+        revert("Interval is immutable");
+    }
+}
+```
