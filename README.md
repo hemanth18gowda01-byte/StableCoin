@@ -521,3 +521,52 @@ submits transactions when the upkeep conditions are satisfied.
   LINK                                Token historically used to fund
                                       Automation upkeeps.
   -----------------------------------------------------------------------
+
+
+## 2. How Chainlink Automation works
+
+The traditional custom-logic flow is:
+
+1.  A developer deploys an Automation-compatible smart contract.
+2.  The developer registers the contract as an upkeep and configures its
+    parameters.
+3.  Automation nodes periodically simulate `checkUpkeep(checkData)`.
+4.  If `checkUpkeep` reports that work is required, the network obtains
+    the returned `performData`.
+5.  An Automation transaction calls `performUpkeep(performData)`.
+6.  The contract validates the request and performs the required state
+    change.
+
+``` text
+Developer
+   |
+   v
+Deploy upkeep contract
+   |
+   v
+Register upkeep
+   |
+   v
+Automation network monitors contract
+   |
+   v
+Simulate checkUpkeep(checkData)
+   |
+   +---- upkeepNeeded == false ----> Wait and check again
+   |
+   v
+upkeepNeeded == true
+   |
+   v
+Submit transaction
+   |
+   v
+performUpkeep(performData)
+   |
+   v
+Contract state updated
+```
+
+**Important:** `checkUpkeep` is a simulation/checking step. It does not
+itself execute the state-changing action. The state change happens in
+the on-chain `performUpkeep` transaction.
