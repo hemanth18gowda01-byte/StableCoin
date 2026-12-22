@@ -649,3 +649,41 @@ contract CounterAutomation is AutomationCompatibleInterface {
     }
 }
 ```
+
+
+
+### Understanding the contract
+
+**State variables**
+
+-   `counter`: Stores the number of successful upkeep executions.
+-   `interval`: Minimum time between executions.
+-   `lastTimeStamp`: Timestamp of the last successful execution.
+-   `owner`: Address that deployed the contract.
+
+**`checkUpkeep()`**
+
+``` solidity
+upkeepNeeded = (block.timestamp - lastTimeStamp) >= interval;
+```
+
+This checks whether the configured interval has elapsed.
+
+It returns: - `upkeepNeeded`: Whether the contract requires an upkeep. -
+`performData`: Additional data that should be passed to `performUpkeep`.
+This simple example does not need extra data.
+
+**`performUpkeep()`**
+
+This function: 1. Rechecks the condition on-chain. 2. Reverts if the
+upkeep is no longer needed. 3. Updates the last execution timestamp. 4.
+Increments the counter. 5. Emits an event.
+
+Always validate important conditions again inside `performUpkeep`. Do
+not blindly trust data produced by an off-chain simulation.
+
+> The optional `setInterval` function above is intentionally
+> non-functional because `interval` is immutable. You can remove the
+> function entirely, or change `interval` to a mutable state variable
+> and implement an owner-only setter. The simplest version of this
+> example does not require a setter.
