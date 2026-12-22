@@ -430,3 +430,25 @@ However, DeFi also introduces risks involving software vulnerabilities,
 private-key security, scams, volatile markets, liquidity, governance,
 and regulation. Understanding how a protocol works---and what can go
 wrong---is more important than chasing advertised returns.
+
+## 13. Further Learning
+
+Use primary documentation and educational resources when studying DeFi:
+
+-   [Ethereum Documentation](https://ethereum.org/en/developers/docs/)
+    --- blockchain and smart-contract fundamentals.
+-   [Ethereum.org: DeFi](https://ethereum.org/en/defi/) --- an overview
+    of decentralized finance.
+-   [Solidity Documentation](https://docs.soliditylang.org/) --- the
+    Solidity smart-contract programming language.
+-   [OpenZeppelin Documentation](https://docs.openzeppelin.com/) ---
+    reusable smart-contract libraries and security guidance.
+-   [OWASP Smart Contract Security](https://scs.owasp.org/) ---
+    smart-contract security risks and resources.
+
+------------------------------------------------------------------------
+
+**Disclaimer:** This README is for educational purposes only. It is not
+financial, investment, legal, or tax advice. DeFi activities can result
+in the loss of some or all funds. Do your own research and comply with
+applicable laws.
