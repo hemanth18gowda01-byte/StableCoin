@@ -351,3 +351,69 @@ A cautious learning path:
 **Learning note:** Test networks are useful for practice, but their
 tokens are not real money and test-network behavior may differ from
 production systems.
+
+
+## 11. Key Terms
+
+  -----------------------------------------------------------------------
+  Term                                Meaning
+  ----------------------------------- -----------------------------------
+  DeFi                                Financial applications built using
+                                      blockchain technology and smart
+                                      contracts.
+
+  Blockchain                          A distributed ledger maintained by
+                                      a network of participants.
+
+  Smart contract                      A program deployed on a blockchain.
+
+  Wallet                              Software or hardware used to manage
+                                      keys and authorize transactions.
+
+  Private key                         Secret cryptographic information
+                                      used to authorize control of an
+                                      account.
+
+  Public address                      An identifier used to receive
+                                      blockchain assets.
+
+  Token                               A digital asset represented on a
+                                      blockchain.
+
+  Stablecoin                          A token designed to track the value
+                                      of another asset.
+
+  DEX                                 A decentralized exchange that
+                                      enables token trading through
+                                      blockchain protocols.
+
+  AMM                                 An automated market maker that uses
+                                      a formula and liquidity pools to
+                                      price trades.
+
+  Liquidity pool                      Assets deposited in a smart
+                                      contract to support protocol
+                                      activity.
+
+  Gas fee                             A fee paid to process a transaction
+                                      on a blockchain network.
+
+  Slippage                            The difference between an expected
+                                      trade price and its execution
+                                      price.
+
+  Oracle                              A system that supplies external
+                                      data to smart contracts.
+
+  DAO                                 A group coordinated through
+                                      blockchain-based governance
+                                      mechanisms.
+
+  TVL                                 Total value locked; an estimate of
+                                      assets deposited in a protocol's
+                                      contracts.
+
+  APY                                 Annual percentage yield; a measure
+                                      of annualized returns that may
+                                      include compounding.
+  -----------------------------------------------------------------------
