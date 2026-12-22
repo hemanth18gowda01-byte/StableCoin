@@ -417,3 +417,16 @@ production systems.
                                       of annualized returns that may
                                       include compounding.
   -----------------------------------------------------------------------
+
+
+## 12. Conclusion
+
+Decentralized Finance uses blockchains and smart contracts to create
+financial applications that can operate without relying entirely on
+traditional intermediaries. It introduces useful ideas such as open
+access, self-custody, transparency, and programmable financial services.
+
+However, DeFi also introduces risks involving software vulnerabilities,
+private-key security, scams, volatile markets, liquidity, governance,
+and regulation. Understanding how a protocol works---and what can go
+wrong---is more important than chasing advertised returns.
