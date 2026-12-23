@@ -743,3 +743,71 @@ contract CounterAutomation is AutomationCompatibleInterface {
 ```
 
 Use this minimal contract for the tests and deployment sections below.
+
+## 7. Write Foundry tests
+
+Create `test/CounterAutomation.t.sol`:
+
+``` solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {Test} from "forge-std/Test.sol";
+import {CounterAutomation} from "../src/CounterAutomation.sol";
+
+contract CounterAutomationTest is Test {
+    CounterAutomation automation;
+
+    uint256 constant INTERVAL = 60;
+
+    function setUp() public {
+        automation = new CounterAutomation(INTERVAL);
+    }
+
+    function testUpkeepNotNeededInitially() public view {
+        (bool upkeepNeeded, ) = automation.checkUpkeep("");
+
+        assertFalse(upkeepNeeded);
+    }
+
+    function testUpkeepNeededAfterInterval() public {
+        vm.warp(block.timestamp + INTERVAL);
+
+        (bool upkeepNeeded, ) = automation.checkUpkeep("");
+
+        assertTrue(upkeepNeeded);
+    }
+
+    function testPerformUpkeepIncrementsCounter() public {
+        vm.warp(block.timestamp + INTERVAL);
+
+        automation.performUpkeep("");
+
+        assertEq(automation.counter(), 1);
+    }
+
+    function testPerformUpkeepUpdatesTimestamp() public {
+        uint256 expectedTimestamp = block.timestamp + INTERVAL;
+
+        vm.warp(expectedTimestamp);
+        automation.performUpkeep("");
+
+        assertEq(automation.lastTimeStamp(), expectedTimestamp);
+    }
+
+    function testCannotPerformUpkeepTooEarly() public {
+        vm.expectRevert(CounterAutomation.UpkeepNotNeeded.selector);
+
+        automation.performUpkeep("");
+    }
+
+    function testCannotPerformUpkeepTwiceWithoutWaiting() public {
+        vm.warp(block.timestamp + INTERVAL);
+
+        automation.performUpkeep("");
+
+        vm.expectRevert(CounterAutomation.UpkeepNotNeeded.selector);
+        automation.performUpkeep("");
+    }
+}
+```
