@@ -934,3 +934,52 @@ been deprecated, do not assume that the registration interface,
 registry, or testnet service is still available. Check the official
 migration documentation and supported-network information before
 attempting registration.
+
+## 10. Interacting with the contract using Cast
+
+Foundry's `cast` command can read contract state and submit
+transactions.
+
+Read the counter:
+
+``` bash
+cast call CONTRACT_ADDRESS \
+  "counter()(uint256)" \
+  --rpc-url $SEPOLIA_RPC_URL
+```
+
+Read the last execution timestamp:
+
+``` bash
+cast call CONTRACT_ADDRESS \
+  "lastTimeStamp()(uint256)" \
+  --rpc-url $SEPOLIA_RPC_URL
+```
+
+Read the interval:
+
+``` bash
+cast call CONTRACT_ADDRESS \
+  "interval()(uint256)" \
+  --rpc-url $SEPOLIA_RPC_URL
+```
+
+Call `checkUpkeep` locally through an RPC read:
+
+``` bash
+cast call CONTRACT_ADDRESS \
+  "checkUpkeep(bytes)(bool,bytes)" 0x \
+  --rpc-url $SEPOLIA_RPC_URL
+```
+
+For a manual test transaction, use a funded test wallet:
+
+``` bash
+cast send CONTRACT_ADDRESS \
+  "performUpkeep(bytes)" 0x \
+  --rpc-url $SEPOLIA_RPC_URL \
+  --private-key $PRIVATE_KEY
+```
+
+A manual call is useful for testing the contract, but it is not proof
+that the Automation network is operating.
