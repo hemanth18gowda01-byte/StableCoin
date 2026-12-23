@@ -849,3 +849,63 @@ This simulates the passage of 60 seconds without waiting in real time.
 
 It is useful for testing time-based contracts.
 
+## 8. Deploy using a Foundry script
+
+Create `script/DeployCounterAutomation.s.sol`:
+
+``` solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {Script} from "forge-std/Script.sol";
+import {CounterAutomation} from "../src/CounterAutomation.sol";
+
+contract DeployCounterAutomation is Script {
+    function run() external returns (CounterAutomation) {
+        uint256 deployerPrivateKey = vm.envUint("PRIVATE_KEY");
+
+        vm.startBroadcast(deployerPrivateKey);
+
+        CounterAutomation automation =
+            new CounterAutomation(60);
+
+        vm.stopBroadcast();
+
+        return automation;
+    }
+}
+```
+
+Create a `.env` file in the project root:
+
+``` bash
+SEPOLIA_RPC_URL=YOUR_SEPOLIA_RPC_URL
+PRIVATE_KEY=YOUR_PRIVATE_KEY
+ETHERSCAN_API_KEY=YOUR_ETHERSCAN_API_KEY
+```
+
+Add `.env` to `.gitignore`:
+
+``` text
+.env
+```
+
+Never commit private keys, seed phrases, or API secrets to GitHub.
+
+Load environment variables:
+
+``` bash
+source .env
+```
+
+Deploy to Sepolia:
+
+``` bash
+forge script script/DeployCounterAutomation.s.sol:DeployCounterAutomation \
+  --rpc-url $SEPOLIA_RPC_URL \
+  --broadcast \
+  -vvvv
+```
+
+Save the deployed contract address from the terminal output.
+
