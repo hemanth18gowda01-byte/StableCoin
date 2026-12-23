@@ -983,3 +983,43 @@ cast send CONTRACT_ADDRESS \
 
 A manual call is useful for testing the contract, but it is not proof
 that the Automation network is operating.
+
+## 11. Important security considerations
+
+### Revalidate conditions on-chain
+
+The result of `checkUpkeep` is not a guarantee that the condition will
+still be true when the transaction executes. State can change between
+simulation and execution.
+
+### Protect state-changing functions
+
+Do not assume that only Automation can call `performUpkeep`. If the
+application requires restricted execution, use an appropriate
+authorization design, such as a configured Automation Forwarder or a
+carefully managed role.
+
+Avoid hardcoding an unverified address.
+
+### Prevent duplicate execution
+
+Update state before making external calls where possible. Use
+checks-effects-interactions and consider reentrancy protection when
+external calls are involved.
+
+### Keep gas usage predictable
+
+Automation execution has gas constraints. Avoid unbounded loops and
+operations whose gas requirements can grow without limit.
+
+### Handle failure conditions
+
+Consider what happens if: - The upkeep has insufficient funding. - The
+target contract reverts. - The required condition changes before
+execution. - An external dependency becomes unavailable. - The upkeep is
+paused or cancelled.
+
+### Test adversarial cases
+
+Test repeated calls, boundary timestamps, invalid input, unauthorized
+callers, and state changes between check and execution.
