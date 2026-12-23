@@ -1023,3 +1023,34 @@ paused or cancelled.
 
 Test repeated calls, boundary timestamps, invalid input, unauthorized
 callers, and state changes between check and execution.
+
+## 12. Troubleshooting
+
+  -----------------------------------------------------------------------
+  Problem                 Possible reason         What to check
+  ----------------------- ----------------------- -----------------------
+  Import not found        Incorrect remapping or  Check `lib/chainlink`
+                          dependency path         and `foundry.toml`.
+
+  Compiler version error  Dependency and compiler Check the imported
+                          versions do not match   source pragma and
+                                                  configured compiler.
+
+  `forge build` fails     Invalid Solidity syntax Run
+                          or dependency mismatch  `forge build -vvvv`.
+
+  `checkUpkeep` returns   Time interval has not   Check `lastTimeStamp`
+  false                   elapsed                 and `interval`.
+
+  `performUpkeep` reverts Condition is not        Check the timestamp and
+                          satisfied               contract state.
+
+  Upkeep is not executed  Legacy service          Verify service status,
+                          unavailable, upkeep     registration, and
+                          inactive, or            funding.
+                          underfunded             
+
+  Deployment fails        Invalid RPC,            Check `.env` and wallet
+                          insufficient gas funds, balance.
+                          or invalid key          
+  -----------------------------------------------------------------------
