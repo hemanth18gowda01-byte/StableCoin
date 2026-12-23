@@ -687,3 +687,59 @@ not blindly trust data produced by an off-chain simulation.
 > function entirely, or change `interval` to a mutable state variable
 > and implement an owner-only setter. The simplest version of this
 > example does not require a setter.
+
+## 6. A cleaner minimal contract
+
+For a first Foundry project, this shorter version is sufficient. It
+avoids the optional setter and is the recommended version to compile and
+test.
+
+``` solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {
+    AutomationCompatibleInterface
+} from "@chainlink/contracts/src/v0.8/automation/AutomationCompatible.sol";
+
+contract CounterAutomation is AutomationCompatibleInterface {
+    uint256 public counter;
+    uint256 public immutable interval;
+    uint256 public lastTimeStamp;
+
+    error UpkeepNotNeeded();
+
+    event CounterIncremented(uint256 counter, uint256 timestamp);
+
+    constructor(uint256 updateInterval) {
+        require(updateInterval > 0, "Invalid interval");
+        interval = updateInterval;
+        lastTimeStamp = block.timestamp;
+    }
+
+    function checkUpkeep(
+        bytes calldata
+    )
+        external
+        view
+        override
+        returns (bool upkeepNeeded, bytes memory performData)
+    {
+        upkeepNeeded = block.timestamp - lastTimeStamp >= interval;
+        performData = "";
+    }
+
+    function performUpkeep(bytes calldata) external override {
+        if (block.timestamp - lastTimeStamp < interval) {
+            revert UpkeepNotNeeded();
+        }
+
+        lastTimeStamp = block.timestamp;
+        counter++;
+
+        emit CounterIncremented(counter, block.timestamp);
+    }
+}
+```
+
+Use this minimal contract for the tests and deployment sections below.
