@@ -811,3 +811,41 @@ contract CounterAutomationTest is Test {
     }
 }
 ```
+### Run the tests
+
+``` bash
+forge build
+forge test
+```
+
+Run with detailed traces:
+
+``` bash
+forge test -vvvv
+```
+
+Expected test coverage:
+
+  Test                           Expected result
+  ------------------------------ -----------------
+  Upkeep not needed initially    Pass
+  Upkeep needed after interval   Pass
+  Counter increments             Pass
+  Timestamp updates              Pass
+  Early execution reverts        Pass
+  Duplicate execution reverts    Pass
+
+### Why use `vm.warp()`?
+
+Foundry provides `vm.warp()` to change the block timestamp during tests.
+
+For example:
+
+``` solidity
+vm.warp(block.timestamp + 60);
+```
+
+This simulates the passage of 60 seconds without waiting in real time.
+
+It is useful for testing time-based contracts.
+
