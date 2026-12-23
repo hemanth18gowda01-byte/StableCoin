@@ -909,3 +909,28 @@ forge script script/DeployCounterAutomation.s.sol:DeployCounterAutomation \
 
 Save the deployed contract address from the terminal output.
 
+## 9. Registering an upkeep (legacy Automation workflow)
+
+The traditional workflow required registering the deployed contract with
+the Automation service.
+
+Conceptually, registration includes:
+
+1.  Open the relevant Automation interface, if the selected network and
+    legacy service are still supported.
+2.  Connect the wallet that will administer the upkeep.
+3.  Select the target network.
+4.  Register a custom-logic upkeep.
+5.  Enter the deployed contract address.
+6.  Configure the gas limit and check data as required.
+7.  Set the upkeep administrator and fund the upkeep where required.
+8.  Confirm the registration transactions.
+9.  Monitor the upkeep status and execution history.
+
+Legacy interface: <https://automation.chain.link/>
+
+**Availability warning:** Because the legacy Automation versions have
+been deprecated, do not assume that the registration interface,
+registry, or testnet service is still available. Check the official
+migration documentation and supported-network information before
+attempting registration.
