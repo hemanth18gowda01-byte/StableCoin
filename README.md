@@ -1201,3 +1201,33 @@ Use `-vvvv` when you need detailed call traces. Exact CLI options can
 vary by Foundry version; `forge test --help` is the local source of
 truth.
 
+## 3. Recommended project layout
+
+``` text
+my-project/
+├── src/
+│   ├── Vault.sol
+│   └── interfaces/
+├── script/
+│   ├── DeployVault.s.sol
+│   └── HelperConfig.s.sol
+├── test/
+│   ├── unit/
+│   │   └── Vault.t.sol
+│   ├── integration/
+│   │   └── VaultIntegration.t.sol
+│   ├── fuzz/
+│   │   └── VaultFuzz.t.sol
+│   ├── invariant/
+│   │   ├── VaultHandler.sol
+│   │   └── VaultInvariant.t.sol
+│   ├── fork/
+│   │   └── VaultFork.t.sol
+│   └── script/
+│       └── DeployVaultTest.t.sol
+├── lib/
+└── foundry.toml
+```
+
+Keep tests grouped by purpose as the project grows. Small projects can
+use fewer files.
