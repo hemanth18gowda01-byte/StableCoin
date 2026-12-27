@@ -1075,3 +1075,25 @@ and on-chain reads, and submit signed reports to a receiver contract.
 Migration guide: <https://docs.chain.link/cre/reference/cla-migration>
 
 CRE templates: <https://github.com/smartcontractkit/cre-templates>
+
+## 14. Official references
+
+1.  **Chainlink Automation migration guide**\
+    <https://docs.chain.link/cre/reference/cla-migration>
+
+2.  **Chainlink Automation documentation**\
+    <https://docs.chain.link/chainlink-automation>
+
+3.  **Chainlink Automation quickstart --- Circuit Breaker**\
+    <https://docs.chain.link/quickstarts/circuit-breaker>
+
+4.  **Foundry documentation**\
+    <https://getfoundry.sh/>
+
+5.  **Chainlink Solidity contracts**\
+    <https://github.com/smartcontractkit/chainlink>
+
+6.  **Chainlink CRE documentation**\
+    <https://docs.chain.link/cre>
+
+------------------------------------------------------------------------
