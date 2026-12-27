@@ -1160,3 +1160,44 @@ behavior; integration tests check interactions; fuzz tests explore input
 ranges; invariant tests explore sequences of state changes; fork tests
 check behavior against real deployed contracts.
 
+## 2. Useful commands
+
+``` bash
+# Run the complete test suite
+forge test
+
+# Verbose output and traces
+forge test -vvv
+
+# Run one test contract or file
+forge test --match-path test/Vault.t.sol
+
+# Run tests whose names match a pattern
+forge test --match-test testFuzz
+
+# Run a single test
+forge test --match-test test_RevertWhen_NotOwner
+
+# Show gas usage
+forge test --gas-report
+
+# Generate coverage
+forge coverage
+
+# Generate an LCOV coverage report
+forge coverage --report lcov
+
+# Run tests against a fork (requires an RPC URL)
+forge test --fork-url $SEPOLIA_RPC_URL
+
+# Debug a test
+forge test --debug testWithdraw
+
+# Inspect available options for your installed version
+forge test --help
+```
+
+Use `-vvvv` when you need detailed call traces. Exact CLI options can
+vary by Foundry version; `forge test --help` is the local source of
+truth.
+
