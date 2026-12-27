@@ -1054,3 +1054,24 @@ callers, and state changes between check and execution.
                           insufficient gas funds, balance.
                           or invalid key          
   -----------------------------------------------------------------------
+
+## 13. Chainlink Automation vs Chainlink CRE
+
+Chainlink's migration documentation describes CRE as the successor
+environment for workflows previously handled by Automation.
+
+  Traditional Automation   Chainlink CRE
+  ------------------------ ------------------------------------------------
+  Upkeep registration      Workflow deployment
+  `checkUpkeep()`          Off-chain workflow handler logic
+  `performUpkeep()`        Signed report consumed by an on-chain receiver
+  Time-based upkeep        Cron trigger
+  Log-trigger upkeep       EVM Log trigger
+  Automation registry      CRE workflow infrastructure
+
+In CRE, a workflow can react to triggers, perform off-chain computation
+and on-chain reads, and submit signed reports to a receiver contract.
+
+Migration guide: <https://docs.chain.link/cre/reference/cla-migration>
+
+CRE templates: <https://github.com/smartcontractkit/cre-templates>
