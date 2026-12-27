@@ -1097,3 +1097,26 @@ CRE templates: <https://github.com/smartcontractkit/cre-templates>
     <https://docs.chain.link/cre>
 
 ------------------------------------------------------------------------
+## 15. Final checklist
+
+-   [ ] Install Foundry.
+-   [ ] Create the Foundry project.
+-   [ ] Install Chainlink Solidity dependencies.
+-   [ ] Configure remappings and Solidity compiler.
+-   [ ] Implement the upkeep-compatible contract.
+-   [ ] Write unit tests using `vm.warp()`.
+-   [ ] Run `forge build` and `forge test`.
+-   [ ] Configure RPC and private key securely.
+-   [ ] Deploy to a test network only after checking current network
+    support.
+-   [ ] Verify contract behavior with `cast`.
+-   [ ] For legacy Automation, verify that the service and registration
+    flow remain available.
+-   [ ] For new production projects, evaluate Chainlink CRE and its
+    migration documentation.
+
+**Learning outcome:** After completing this guide, you should understand
+how the traditional Chainlink Automation interface works, how to
+implement and test its upkeep functions with Foundry, and why new
+projects should evaluate CRE rather than depending on deprecated
+Automation versions.
